@@ -1,22 +1,98 @@
-# ZEP — Fleetpreneur landing page
+# ZEP: Zypp Entrepreneur Program
 
-Static Next.js site. The form posts to a Google Sheet through Apps Script; no backend.
+The landing page and application form for **ZEP Season 01 · Fleetpreneur**.
 
-## Connect the Sheet
-1. Open the applications Google Sheet and copy its ID from the URL into `SHEET_ID` in `Code.gs` → Extensions → Apps Script → paste `apps-script/Code.gs` → Save.
-2. Deploy → New deployment → Web app. Execute as **Me**, access **Anyone**. Copy the `/exec` URL.
-3. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SHEET_URL=<that URL>`.
-4. `npm install && npm run build` → upload the `out/` folder to any static host.
+> Gaadiyaan hum denge. Business aap chalaoge.
 
-Rows land in an `Applications` tab. Add `?utm_source=reel2` to links in each reel to see which one brings applicants (the `source` column).
-If you edit Code.gs later: Deploy → Manage deployments → edit → New version (the URL stays the same).
+## What is this?
 
-## If a save fails
-The form shows "Application received" only after the script confirms the row is in the Sheet. Otherwise it retries three times, keeps the answers on the applicant's device, and sends them when they are back online or reopen the page. Rows whose `source` starts with `SPAM?` were probably sent by a bot. `npm test` checks the script.
+ZEP is Zypp Electric's program for creating entrepreneurs. In Season 01, a **Fleetpreneur** runs a local fleet of 50 to 1,000 Zypp electric vehicles. Zypp brings the vehicles, technology and operational support. The Fleetpreneur brings the people and runs the business.
 
-## Server headers (Nginx)
+This website explains the program and collects applications. It is a static site: the build produces plain HTML, CSS and JavaScript that any web server can host.
+
+## What's on the page
+
+- **Hero and application form:** the offer, with the form beside it
+- **How it works:** what Zypp brings and what the applicant brings
+- **Fleet slider:** drag from 50 to 1,000 EVs and see the fleet grow
+- **Who we're looking for**, the **application journey** and **upcoming seasons**
+- **FAQ**
+
+## How the application form works
+
+1. The applicant completes three short steps: **You**, **Your business** and **Your video**. Every field is required.
+2. The video is shared as a link (Google Drive, YouTube or Instagram), not uploaded.
+3. The browser sends the application to the form endpoint, which saves it for the ZEP team to review.
+4. "Application received" appears only after the endpoint confirms the save.
+
+If sending fails, the form tries three times, then keeps the answers on the applicant's device. It sends them when the connection returns or the page is opened again. Each application has its own ID, so a retry does not create a duplicate.
+
+**Tracking campaigns:** add `?utm_source=reel1` to a link, and each application from it is saved with that source. Links without it are saved as `direct`.
+
+## Built with
+
+- [Next.js 15](https://nextjs.org) (static export) and [React 19](https://react.dev)
+- Plain JavaScript and CSS, with no UI library
+
+## Getting started
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
+```bash
+git clone https://github.com/shivanshbhardwaj-zypp/ZEP.git
+cd ZEP
+npm install
+```
+
+Copy `.env.example` to `.env.local` and fill it in:
+
+| Variable | Required | What it is |
+|---|---|---|
+| `NEXT_PUBLIC_SHEET_URL` | Yes | The form endpoint that receives applications. Ask the project owner for it. The build stops without it. |
+| `BASE_PATH` | No | The path, if the site is not at the top of its domain. For `example.com/zep`, use `/zep`. |
+
+Then build the site and open it locally:
+
+```bash
+npm run build
+npm run preview
+```
+
+These values are built into the site, so rebuild after changing them.
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Creates the production site in `out/` |
+| `npm run preview` | Serves `out/` on your computer |
+| `npm run dev` | Live-reloading version, for local development only |
+| `npm test` | Tests how applications are checked and saved |
+
+## Putting it live
+
+1. Run `npm run build`.
+2. Upload **everything inside `out/`**, including the `_next` folder, to your web server.
+3. Use HTTPS, because the form collects personal details.
+4. Submit one test application on the live site and check that it arrives.
+
+Upload the built files only. Never run `npm run dev` on a public server.
+
+On Nginx, these headers are recommended:
+
 ```nginx
 add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Content-Security-Policy "frame-ancestors 'self'" always;
 ```
+
+## Where to change things
+
+| To change | Edit |
+|---|---|
+| Page text, FAQ and sections | `app/page.jsx` |
+| Colours, spacing and animation | `app/globals.css` |
+| Page title and fonts | `app/layout.jsx` |
+| Form questions, or the season name on the form | `components/ApplyForm.jsx` |
+| Fleet slider levels | `components/FleetGrid.jsx` |
+| Header | `components/Nav.jsx` |
+
+Form questions are also checked by the endpoint, so update both together when adding, renaming or removing one.
