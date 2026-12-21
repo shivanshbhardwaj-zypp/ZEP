@@ -363,6 +363,12 @@ body { background:
 .fleet-earn b { color: var(--green); font-weight: inherit; }
 
 /* Required fields */
-.req::after { content: " *"; color: #c8321f; font-weight: 700; }
+.req::after { content: "\00a0*"; color: #c8321f; font-weight: 700; }
 .req-note { font-size: 13px; color: #4d6356; margin-bottom: 16px; }
 .req-note b { color: #c8321f; }
+
+/* Hidden from people; bots fill it */
+.trap { position: absolute; left: -9999px; }
+
+/* clip, unlike hidden, cannot be scrolled sideways when a field gets focus */
+.hero { overflow: clip; }

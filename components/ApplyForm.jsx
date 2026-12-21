@@ -1,15 +1,35 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Change this each season.
 const SEASON = "Fleetpreneur";
 const ENDPOINT = process.env.NEXT_PUBLIC_SHEET_URL; // Apps Script web app /exec URL
 const STEPS = ["You", "Your business", "Your video"];
 
+// The unsent application is kept on the device until the Sheet confirms it. Storage can be blocked, hence the try.
+const KEY = "zep-unsent";
+const load = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+const keep = (body) => { try { body ? localStorage.setItem(KEY, body) : localStorage.removeItem(KEY); } catch {} };
+
+// Success only when the script itself says the row was saved.
+async function send(body) {
+  for (const wait of [0, 2000, 5000]) {
+    await new Promise((r) => setTimeout(r, wait));
+    try {
+      const res = await fetch(ENDPOINT, { method: "POST", body: new URLSearchParams(body) });
+      const out = await res.json();
+      if (out.ok || out.fields) return out;
+    } catch {} // offline, or an error page instead of JSON: try again
+  }
+  return { ok: false };
+}
+
 export default function ApplyForm() {
   const form = useRef(null);
   const [step, setStep] = useState(0);
-  const [status, setStatus] = useState("idle"); // idle | sending | done | error
+  const [status, setStatus] = useState("idle"); // idle | sending | retrying | unsent | invalid | done
+  const [bad, setBad] = useState([]);
+  const unsent = useRef(null);
 
   // Only the current step's fields must be valid before moving on.
   const stepValid = () => [...form.current.querySelectorAll(`[data-step="${step}"] :is(input,select,textarea)`)].every((el) => {
@@ -20,21 +40,36 @@ export default function ApplyForm() {
   const submit = async (e) => {
     e.preventDefault();
     if (!stepValid()) return;
-    setStatus("sending");
-    try {
-      if (ENDPOINT) {
-        const data = new URLSearchParams(new FormData(form.current));
-        data.set("source", new URLSearchParams(location.search).get("utm_source") || "direct");
-        // no-cors: Apps Script answers via a redirect, so the response is opaque; a network failure still throws.
-        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: data });
-      } else {
-        await new Promise((r) => setTimeout(r, 900)); // demo mode: no endpoint configured
-      }
-      setStatus("done");
-    } catch {
-      setStatus("error");
-    }
+    const data = new URLSearchParams(new FormData(form.current));
+    data.set("source", new URLSearchParams(location.search).get("utm_source") || "direct");
+    data.set("id", `z${Date.now()}-${Math.random().toString(36).slice(2)}`); // lets the script ignore repeats
+    deliver(data.toString(), "sending");
   };
+
+  const deliver = async (body, during) => {
+    setStatus(during);
+    unsent.current = body;
+    keep(body);
+    const out = await send(body);
+    if (!out.ok && !out.fields) return setStatus("unsent");
+    unsent.current = null;
+    keep(null);
+    setBad(out.fields || []);
+    setStatus(out.ok ? "done" : "invalid");
+  };
+  const retry = () => deliver(unsent.current, "retrying");
+
+  // An application left over from an earlier visit is sent as soon as the page opens.
+  useEffect(() => {
+    unsent.current = load();
+    if (unsent.current) retry();
+  }, []);
+
+  useEffect(() => {
+    if (status !== "unsent") return;
+    window.addEventListener("online", retry);
+    return () => window.removeEventListener("online", retry);
+  }, [status]);
 
   if (status === "done")
     return (
@@ -43,6 +78,15 @@ export default function ApplyForm() {
         <h3>Application received.</h3>
         <p>Our team reviews every video personally. If you're shortlisted, we'll call you on the number you shared.</p>
         <p className="tagline">Kaash se Akash. Ab aapki baari.</p>
+      </div>
+    );
+
+  if (status === "unsent" || status === "retrying")
+    return (
+      <div className="form done" role="status">
+        <h3>{status === "retrying" ? "Sending your application…" : "Not sent yet."}</h3>
+        <p>Your answers are saved on this device. {status === "unsent" && "Check your internet and try again. We'll also try again when you're back online or next open this page."}</p>
+        <button type="button" className="btn" disabled={status === "retrying"} onClick={retry}>{status === "retrying" ? "Sending…" : "Try again"}</button>
       </div>
     );
 
@@ -98,15 +142,16 @@ export default function ApplyForm() {
         <label className="consent"><input type="checkbox" name="consent" required /> <span className="req">I agree that Zypp may contact me about ZEP and review my video for screening.</span></label>
       </fieldset>
 
-      {status === "error" && <p className="err" role="alert">Something went wrong sending your application. Please try again.</p>}
+      {status === "invalid" && <p className="err" role="alert">Please check these answers and submit again: {bad.join(", ")}.</p>}
+      <input className="trap" name="zep_ref" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
       <div className="form-nav">
         {step > 0 && <button type="button" className="btn btn-ghost" onClick={() => setStep(step - 1)}>← Back</button>}
         {step < STEPS.length - 1
-          ? <button type="button" className="btn" onClick={() => stepValid() && setStep(step + 1)}>Continue →</button>
-          : <button className="btn" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Submit application"}</button>}
+          // Separate keys: sharing one button made a click on Continue also submit the form.
+          ? <button key="next" type="button" className="btn" onClick={() => stepValid() && setStep(step + 1)}>Continue →</button>
+          : <button key="submit" className="btn" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Submit application"}</button>}
       </div>
-      {!ENDPOINT && <p className="demo">Demo mode — set NEXT_PUBLIC_SHEET_URL to save applications to the Sheet.</p>}
     </form>
   );
 }

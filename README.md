@@ -10,3 +10,13 @@ Static Next.js site. The form posts to a Google Sheet through Apps Script; no ba
 
 Rows land in an `Applications` tab. Add `?utm_source=reel2` to links in each reel to see which one brings applicants (the `source` column).
 If you edit Code.gs later: Deploy → Manage deployments → edit → New version (the URL stays the same).
+
+## If a save fails
+The form shows "Application received" only after the script confirms the row is in the Sheet. Otherwise it retries three times, keeps the answers on the applicant's device, and sends them when they are back online or reopen the page. Rows whose `source` starts with `SPAM?` were probably sent by a bot. `npm test` checks the script.
+
+## Server headers (Nginx)
+```nginx
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Content-Security-Policy "frame-ancestors 'self'" always;
+```
