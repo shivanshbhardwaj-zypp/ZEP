@@ -6,17 +6,16 @@ const FAQ = [
   ["Do I need to buy the vehicles?", "No. Zypp brings the EVs, the tech, the ecosystem and operational support. You build and run the business around them."],
   ["How much do I need to start?", "You invest up to ₹10,000 to get started. Full terms are shared with shortlisted applicants."],
   ["What does a Fleetpreneur actually do?", "Build a rider network, manage day-to-day fleet operations, keep utilisation high and grow the fleet as you perform."],
-  ["How much can I earn?", "You get the chance to earn up to ₹3 lakh a month. What you earn depends on your fleet size, utilisation and how well you run it. We walk you through the numbers during screening."],
+  ["How much can I earn?", "You get the chance to earn up to ≈₹3 lakh a month. What you earn depends on your fleet size, utilisation and how well you run it. We walk you through the numbers during screening."],
   ["Why a video application?", "We back people, not paperwork. 60 to 90 seconds is enough to tell us who you are, who you know and why you can build this."],
   ["Do I need to live in a metro?", "No. You don't need a metro city, an MBA or crores of capital. You need integrity, ambition and the ability to execute."],
 ];
 
 const STEPS = [
   ["Apply", "Form and a short video"],
-  ["Screen", "Our team reviews your story"],
-  ["Meet", "Conversation with the ZEP team"],
-  ["Launch", "Start with your first 50 EVs"],
-  ["Scale", "Grow towards 1,000"],
+  ["Onboard", "Screening, a call with the ZEP team and your agreement"],
+  ["Training", "Learn to hire riders and run a fleet the Zypp way"],
+  ["Launch", "Start with your first 50 EVs and grow from there"],
 ];
 
 export default function Page() {
@@ -36,7 +35,7 @@ export default function Page() {
           </h1>
           <p className="lede">
             Run your own fleet of 50 to 1,000 Zypp EVs. Invest up to ₹10,000 and get the chance
-            to <b>earn up to ₹3 lakh a month</b>.
+            to <b>earn up to ≈₹3 lakh a month</b>.
           </p>
           <div className="hero-cta">
             <a href="#how" className="btn btn-ghost">How it works</a>
@@ -45,7 +44,7 @@ export default function Page() {
           <dl className="stats">
             <div><dt>32K → 200K</dt><dd>Zypp EV fleet ambition</dd></div>
             <div><dt>10,000</dt><dd>Entrepreneur mission</dd></div>
-            <div><dt>₹3L<small>/mo</small></dt><dd>Max earning potential</dd></div>
+            <div><dt>≈₹3L<small>/mo</small></dt><dd>Max earning potential</dd></div>
           </dl>
           </div>
           <div className="hero-form" id="apply">
@@ -91,7 +90,7 @@ export default function Page() {
           <p className="kicker">Start small. Scale big.</p>
           <h2>Pick where you want to be.</h2>
           <FleetGrid />
-          <p className="fleet-earn">Grow your fleet and get the chance to <b>earn up to ₹3 lakh a month</b></p>
+          <p className="fleet-earn">Grow your fleet and get the chance to <b>earn up to ≈₹3 lakh a month</b></p>
         </section>
 
         {/* WHO */}
@@ -115,7 +114,7 @@ export default function Page() {
           <h2>From application to fleet.</h2>
           <ol className="journey">
             {STEPS.map(([t, d], i) => (
-              <li key={t}><span className="km">KM {String(i * 25).padStart(3, "0")}</span><b>{t}</b><span>{d}</span></li>
+              <li key={t}><span className="km">KM {String(Math.round(i * 100 / 3)).padStart(3, "0")}</span><b>{t}</b><span>{d}</span></li>
             ))}
           </ol>
         </section>
@@ -151,7 +150,7 @@ export default function Page() {
         <div className="foot-row">
           <span className="brand"><span className="logo">ZEP<span>.</span></span><span className="logo-sub">Zypp<br />Entrepreneur<br />Program</span></span>
           <span>KaashSeAkash × Zypp Electric</span>
-          <span>#ZEP #Fleetpreneur #KaashSeAkash</span>
+          <span>#ZEP #Fleetpreneur #KaashSeAkash · <a href="terms/">Terms &amp; Conditions</a></span>
         </div>
       </footer>
     </>

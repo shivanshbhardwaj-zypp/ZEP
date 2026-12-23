@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Change this each season.
+const CITIES = ["Delhi", "Gurgaon", "Noida", "Mumbai", "Pune", "Bengaluru", "Hyderabad", "Jaipur"];
 const SEASON = "Fleetpreneur";
 const ENDPOINT = process.env.NEXT_PUBLIC_SHEET_URL; // Apps Script web app /exec URL
 const STEPS = ["You", "Your business", "Your video"];
@@ -107,7 +108,7 @@ export default function ApplyForm() {
           <label><span className="req">Email</span><input name="email" type="email" required autoComplete="email" /></label>
         </div>
         <div className="row">
-          <label><span className="req">Preferred operating city</span><input name="city" required placeholder="e.g. Gurugram, Bengaluru" /></label>
+          <label><span className="req">Preferred operating city</span><select name="city" required defaultValue=""><option value="" disabled>Select a city</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</select></label>
           <label><span className="req">Age</span><input name="age" type="number" min={18} max={70} required /></label>
         </div>
       </fieldset>
@@ -139,7 +140,7 @@ export default function ApplyForm() {
           <li>Paste the link below</li>
         </ol>
         <label><span className="req">Video link</span><input name="video" type="url" required placeholder="https://drive.google.com/…" pattern="https://.+" /></label>
-        <label className="consent"><input type="checkbox" name="consent" required /> <span className="req">I agree that Zypp may contact me about ZEP and review my video for screening.</span></label>
+        <label className="consent"><input type="checkbox" name="consent" required /> <span className="req">I agree to the <a href="terms/" target="_blank">Terms &amp; Conditions</a> and that Zypp may contact me about ZEP and review my video for screening.</span></label>
       </fieldset>
 
       {status === "invalid" && <p className="err" role="alert">Please check these answers and submit again: {bad.join(", ")}.</p>}

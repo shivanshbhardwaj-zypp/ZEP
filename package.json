@@ -5,7 +5,7 @@
     "dev": "next dev",
     "build": "next build",
     "preview": "npx serve out",
-    "test": "node apps-script/Code.test.mjs"
+    "test": "node apps-script/Code.test.mjs && node lib/earnings.test.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",

@@ -14,7 +14,8 @@ This website explains the program and collects applications. It is a static site
 
 - **Hero and application form:** the offer, with the form beside it
 - **How it works:** what Zypp brings and what the applicant brings
-- **Fleet slider:** drag from 50 to 1,000 EVs and see the fleet grow
+- **Fleet slider and earnings calculator:** drag from 50 to 500 EVs and see the fleet and the approximate daily and monthly earnings
+- **Terms & Conditions:** a separate page at `/terms/` (draft, pending Legal review)
 - **Who we're looking for**, the **application journey** and **upcoming seasons**
 - **FAQ**
 
@@ -65,7 +66,7 @@ These values are built into the site, so rebuild after changing them.
 | `npm run build` | Creates the production site in `out/` |
 | `npm run preview` | Serves `out/` on your computer |
 | `npm run dev` | Live-reloading version, for local development only |
-| `npm test` | Tests how applications are checked and saved |
+| `npm test` | Tests how applications are checked and saved, and the earnings maths |
 
 ## Putting it live
 
@@ -93,6 +94,8 @@ add_header Content-Security-Policy "frame-ancestors 'self'" always;
 | Page title and fonts | `app/layout.jsx` |
 | Form questions, or the season name on the form | `components/ApplyForm.jsx` |
 | Fleet slider levels | `components/FleetGrid.jsx` |
+| Earnings rates | `lib/earnings.js` |
+| Terms & Conditions | `app/terms/page.jsx` |
 | Header | `components/Nav.jsx` |
 
 Form questions are also checked by the endpoint, so update both together when adding, renaming or removing one.

@@ -97,7 +97,7 @@ input[type="range"] { width: 100%; accent-color: var(--green); height: 28px; }
 .check li::before { content: "✓ "; color: var(--green); }
 
 /* Journey */
-.journey { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+.journey { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
 .journey::before { content: ""; position: absolute; left: 0; right: 0; top: 34px; height: 2px; background: repeating-linear-gradient(90deg, var(--green) 0 18px, transparent 18px 32px); }
 .journey li { position: relative; padding: 64px 16px 0 0; display: grid; gap: 4px; }
 .journey li::before { content: ""; position: absolute; top: 26px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); border: 3px solid var(--green); }
@@ -372,3 +372,20 @@ body { background:
 
 /* clip, unlike hidden, cannot be scrolled sideways when a field gets focus */
 .hero { overflow: clip; }
+
+/* Earnings calculator */
+.calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px 16px; margin: 18px 0 6px; padding: 16px; border: 1px solid #ffffff14; border-radius: 16px; background: #0b1d1380; }
+.calc small { display: block; color: var(--mute); font-size: 12px; }
+.calc b { font: 700 20px var(--f-display); color: var(--green); font-variant-numeric: tabular-nums; }
+.calc-bar { grid-column: 1 / -1; height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--green) calc(var(--p) * 100%), #ffffff14 0); transition: background .2s; }
+.calc p { grid-column: 1 / -1; color: var(--mute); font-size: 12px; line-height: 1.5; }
+.foot-row a { color: var(--green); }
+.consent a { color: var(--green-dim); text-decoration: underline; }
+/* Terms page */
+.legal { max-width: 760px; margin: 0 auto; padding: 120px clamp(20px, 5vw, 40px) 80px; }
+.legal h1 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 8px; }
+.legal h2 { font-size: 20px; margin: 32px 0 8px; }
+.legal p, .legal li { color: var(--mute); line-height: 1.7; }
+.legal ol { padding-left: 20px; }
+.legal .draft { border: 1px dashed var(--green-dim); border-radius: 12px; padding: 12px 16px; margin: 16px 0; }
+.fleet-ticks { grid-template-columns: repeat(3, 1fr); }
