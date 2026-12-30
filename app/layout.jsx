@@ -7,7 +7,7 @@ const body = Inter({ subsets: ["latin"], variable: "--f-body" });
 export const metadata = {
   title: "ZEP — Become a Zypp Fleetpreneur",
   description:
-    "Zypp Entrepreneur Program, Season 01. Build a business managing 50 to 1,000 electric vehicles without buying the fleet. Gaadiyaan hum denge, business aap chalaoge.",
+    "Zypp Entrepreneur Program, Season 01. Build a network of up to 500 riders on Zypp electric vehicles, without buying the fleet. Gaadiyaan hum denge, business aap chalaoge.",
   openGraph: { title: "ZEP · Season 01 — Fleetpreneur", description: "Gaadiyaan hum denge. Business aap chalaoge." },
 };
 

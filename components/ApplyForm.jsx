@@ -1,11 +1,28 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ageFrom } from "../lib/age";
 
 // Change this each season.
 const CITIES = ["Delhi", "Gurgaon", "Noida", "Mumbai", "Pune", "Bengaluru", "Hyderabad", "Jaipur"];
 const SEASON = "Fleetpreneur";
 const ENDPOINT = process.env.NEXT_PUBLIC_SHEET_URL; // Apps Script web app /exec URL
-const STEPS = ["You", "Your business", "Your video"];
+const STEPS = ["You", "Your business"];
+
+const STORES = {
+  android: ["Google Play", "https://play.google.com/store/apps/details?id=com.mobycyops"],
+  ios: ["App Store", "https://apps.apple.com/in/app/zypp-fleet/id6741420059"],
+};
+// null on a computer, where the success screen offers both. iPads report themselves as a Mac with a touchscreen.
+const phone = () => /android/i.test(navigator.userAgent) ? "android"
+  : /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "ios" : null;
+
+// Same limits as the endpoint: 18 to 70.
+const yearsAgo = (n) => { const d = new Date(); return `${d.getFullYear() - n}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const checkDob = (e) => {
+  const age = e.target.value && ageFrom(e.target.value);
+  e.target.setCustomValidity(age === "" ? "" : age < 18 ? "You must be 18 or older to apply." : age > 70 ? "Please check your date of birth. Applicants must be 70 or younger." : "");
+};
 
 // The unsent application is kept on the device until the Sheet confirms it. Storage can be blocked, hence the try.
 const KEY = "zep-unsent";
@@ -42,6 +59,8 @@ export default function ApplyForm() {
     e.preventDefault();
     if (!stepValid()) return;
     const data = new URLSearchParams(new FormData(form.current));
+    data.set("age", ageFrom(data.get("dob"))); // only the age is sent and saved
+    data.delete("dob");
     data.set("source", new URLSearchParams(location.search).get("utm_source") || "direct");
     data.set("id", `z${Date.now()}-${Math.random().toString(36).slice(2)}`); // lets the script ignore repeats
     deliver(data.toString(), "sending");
@@ -57,13 +76,16 @@ export default function ApplyForm() {
     keep(null);
     setBad(out.fields || []);
     setStatus(out.ok ? "done" : "invalid");
+    // Only after the save is confirmed. Not for one resent on page open, as the visitor pressed nothing.
+    const store = during !== "resending" && STORES[phone()];
+    if (out.ok && store) location.href = store[1];
   };
   const retry = () => deliver(unsent.current, "retrying");
 
   // An application left over from an earlier visit is sent as soon as the page opens.
   useEffect(() => {
     unsent.current = load();
-    if (unsent.current) retry();
+    if (unsent.current) deliver(unsent.current, "resending");
   }, []);
 
   useEffect(() => {
@@ -77,23 +99,25 @@ export default function ApplyForm() {
       <div className="form done" role="status">
         <div className="done-badge">✓</div>
         <h3>Application received.</h3>
-        <p>Our team reviews every video personally. If you're shortlisted, we'll call you on the number you shared.</p>
+        <p>Next step: get the Zypp Fleet app. If you're shortlisted, we'll call you on the number you shared.</p>
+        <p className="stores">{Object.entries(STORES).map(([k, [name, url]]) => <a key={k} className="btn" href={url}>{name}</a>)}</p>
         <p className="tagline">Kaash se Akash. Ab aapki baari.</p>
       </div>
     );
 
-  if (status === "unsent" || status === "retrying")
+  const resending = status === "retrying" || status === "resending";
+  if (status === "unsent" || resending)
     return (
       <div className="form done" role="status">
-        <h3>{status === "retrying" ? "Sending your application…" : "Not sent yet."}</h3>
+        <h3>{resending ? "Sending your application…" : "Not sent yet."}</h3>
         <p>Your answers are saved on this device. {status === "unsent" && "Check your internet and try again. We'll also try again when you're back online or next open this page."}</p>
-        <button type="button" className="btn" disabled={status === "retrying"} onClick={retry}>{status === "retrying" ? "Sending…" : "Try again"}</button>
+        <button type="button" className="btn" disabled={resending} onClick={retry}>{resending ? "Sending…" : "Try again"}</button>
       </div>
     );
 
   return (
     <form ref={form} className="form" onSubmit={submit} noValidate>
-      <div className="season-tab"><b>{SEASON}</b></div>
+      <div className="form-top"><div className="season-tab"><b>{SEASON}</b></div><p className="live"><span className="pulse" /> Applications open</p></div>
       <ol className="progress">
         {STEPS.map((s, i) => <li key={s} className={i <= step ? "on" : ""} aria-current={i === step ? "step" : undefined}><span>{i + 1}</span>{s}</li>)}
       </ol>
@@ -109,7 +133,8 @@ export default function ApplyForm() {
         </div>
         <div className="row">
           <label><span className="req">Preferred operating city</span><select name="city" required defaultValue=""><option value="" disabled>Select a city</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</select></label>
-          <label><span className="req">Age</span><input name="age" type="number" min={18} max={70} required /></label>
+          <label><span className="req">Date of birth</span><input name="dob" type="date" required autoComplete="bday" onChange={checkDob}
+            onFocus={(e) => { e.target.min = yearsAgo(70); e.target.max = yearsAgo(18); }} onClick={(e) => { try { e.target.showPicker(); } catch {} }} /></label>
         </div>
       </fieldset>
 
@@ -124,23 +149,14 @@ export default function ApplyForm() {
         <label><span className="req">Describe your existing network</span><textarea name="network" required rows={3} placeholder="Delivery riders, drivers, community groups, local businesses…" /></label>
         <label><span className="req">Past work or business experience</span><textarea name="experience" required rows={3} /></label>
         <fieldset className="chips">
-          <legend className="req">Are you ready to invest up to ₹10,000 to get started?</legend>
+          <legend className="req">If selected, are you ready to pay the one-time ₹1,000 joining fee (plus taxes)?</legend>
           {["Yes, ready now", "Within 1 month", "Need guidance"].map((o) => (
             <label key={o} className="chip"><input type="radio" name="investment" value={o} required /><span>{o}</span></label>
           ))}
         </fieldset>
-      </fieldset>
-
-      <fieldset data-step="2" hidden={step !== 2}>
-        <legend className="sr">Your video</legend>
-        <p className="hint">Record a <b>60–90 second</b> video: who you are, your network, and why you can build this business. Phone camera is perfect.</p>
-        <ol className="how-video">
-          <li>Upload it to Google Drive, YouTube (unlisted) or Instagram</li>
-          <li>Make sure anyone with the link can view it</li>
-          <li>Paste the link below</li>
-        </ol>
-        <label><span className="req">Video link</span><input name="video" type="url" required placeholder="https://drive.google.com/…" pattern="https://.+" /></label>
-        <label className="consent"><input type="checkbox" name="consent" required /> <span className="req">I agree to the <a href="terms/" target="_blank">Terms &amp; Conditions</a> and that Zypp may contact me about ZEP and review my video for screening.</span></label>
+        {/* Two boxes: consent to use data must be separate from accepting the terms. */}
+        <label className="consent"><input type="checkbox" name="terms" required /> <span className="req">I am 18 or older and agree to the <Link href="/terms/" target="_blank">Terms &amp; Conditions</Link>.</span></label>
+        <label className="consent"><input type="checkbox" name="consent" required /> <span className="req">I consent to Zypp using my details to review my application and contact me about ZEP, as explained in the <Link href="/privacy/" target="_blank">Privacy Policy</Link>.</span></label>
       </fieldset>
 
       {status === "invalid" && <p className="err" role="alert">Please check these answers and submit again: {bad.join(", ")}.</p>}

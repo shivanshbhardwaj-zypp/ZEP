@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,7 +23,7 @@ export default function Nav() {
 
   return (
     <nav className={`nav${scrolled ? " scrolled" : ""}${hidden ? " hidden" : ""}`} onFocus={() => setHidden(false)}>
-      <a href="#top" className="brand" aria-label="ZEP, Zypp Entrepreneur Program, home"><span className="logo">ZEP<span>.</span></span><span className="logo-sub">Zypp<br />Entrepreneur<br />Program</span></a>
+      <Link href="/#top" className="brand" aria-label="ZEP, Zypp Entrepreneur Program, home"><span className="logo">ZEP<span>.</span></span><span className="logo-sub">Zypp<br />Entrepreneur<br />Program</span></Link>
       <span className="nav-tag">KaashSeAkash <i>×</i> Zypp Electric</span>
     </nav>
   );

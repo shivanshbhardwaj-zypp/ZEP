@@ -1,27 +1,30 @@
+import Link from "next/link";
 import FleetGrid from "../components/FleetGrid";
 import ApplyForm from "../components/ApplyForm";
 import Nav from "../components/Nav";
+import SectionScroll from "../components/SectionScroll";
 
 const FAQ = [
-  ["Do I need to buy the vehicles?", "No. Zypp brings the EVs, the tech, the ecosystem and operational support. You build and run the business around them."],
-  ["How much do I need to start?", "You invest up to ₹10,000 to get started. Full terms are shared with shortlisted applicants."],
-  ["What does a Fleetpreneur actually do?", "Build a rider network, manage day-to-day fleet operations, keep utilisation high and grow the fleet as you perform."],
-  ["How much can I earn?", "You get the chance to earn up to ≈₹3 lakh a month. What you earn depends on your fleet size, utilisation and how well you run it. We walk you through the numbers during screening."],
-  ["Why a video application?", "We back people, not paperwork. 60 to 90 seconds is enough to tell us who you are, who you know and why you can build this."],
+  ["Do I need to buy the vehicles?", "No. Zypp brings the EVs, the tech, the ecosystem and operational support. You build the rider network that puts them on the road."],
+  ["How much do I need to start?", "Applying is free. If you're selected, you pay a one-time programme fee of ₹1,000 plus taxes, only through the Zypp Fleet App. It is non-refundable except where required by law. Never pay cash to anyone for ZEP."],
+  ["What does a Fleetpreneur actually do?", "You find riders in your network, refer them to Zypp and grow to as many as 500 riders. Zypp handles their KYC, vehicle allotment and rent. You work independently and decide when and how you do it."],
+  ["How much can I earn?", "You earn ₹15 to ₹25 a day for each active rider, which gives you the chance to earn up to ≈₹3 lakh a month before taxes. It depends on how many of your riders are active each day, and it is not guaranteed income. The full rules are in our Terms & Conditions."],
+  ["What happens after I apply?", "We save your application and take you to the Zypp Fleet app on Google Play or the App Store. If you're shortlisted, our team calls you on the number you shared."],
   ["Do I need to live in a metro?", "No. You don't need a metro city, an MBA or crores of capital. You need integrity, ambition and the ability to execute."],
 ];
 
 const STEPS = [
-  ["Apply", "Form and a short video"],
-  ["Onboard", "Screening, a call with the ZEP team and your agreement"],
-  ["Training", "Learn to hire riders and run a fleet the Zypp way"],
-  ["Launch", "Start with your first 50 EVs and grow from there"],
+  ["Apply", "Fill in the short form and get the Zypp Fleet app"],
+  ["Onboard", "Screening, KYC, your agreement and the joining fee"],
+  ["Training", "Learn to refer riders, use the app and grow your network"],
+  ["Launch", "Bring on your first riders and grow towards 500"],
 ];
 
 export default function Page() {
   return (
     <>
       <Nav />
+      <SectionScroll />
 
       <main id="top">
         {/* HERO */}
@@ -34,17 +37,16 @@ export default function Page() {
             Business <em className="hl">aap</em> chalaoge.
           </h1>
           <p className="lede">
-            Run your own fleet of 50 to 1,000 Zypp EVs. Invest up to ₹10,000 and get the chance
+            Build your own network of up to 500 riders on Zypp EVs. Join for a one-time fee of ₹1,000 plus taxes and get the chance
             to <b>earn up to ≈₹3 lakh a month</b>.
           </p>
           <div className="hero-cta">
             <a href="#how" className="btn btn-ghost">How it works</a>
           </div>
-          <p className="live"><span className="pulse" /> Applications open</p>
           <dl className="stats">
             <div><dt>32K → 200K</dt><dd>Zypp EV fleet ambition</dd></div>
             <div><dt>10,000</dt><dd>Entrepreneur mission</dd></div>
-            <div><dt>≈₹3L<small>/mo</small></dt><dd>Max earning potential</dd></div>
+            <div><dt>≈₹3L<small>/mo</small></dt><dd>Earning potential</dd></div>
           </dl>
           </div>
           <div className="hero-form" id="apply">
@@ -79,10 +81,10 @@ export default function Page() {
             <div className="plus" aria-hidden>+</div>
             <div className="card card-you">
               <h3>You bring</h3>
-              <ul><li>Your local network of people</li><li>People management</li><li>Hustle and daily rigour</li><li>An owner's mindset</li></ul>
+              <ul><li>Your local network of people</li><li>People skills</li><li>Hustle and daily rigour</li><li>An owner's mindset</li></ul>
             </div>
           </div>
-          <p className="split-foot">You build your rider network, run fleet operations, keep utilisation high and earn on how the business performs.</p>
+          <p className="split-foot">You refer riders, help your network grow and earn for every active rider, every day.</p>
         </section>
 
         {/* FLEET VISUALISER */}
@@ -90,7 +92,7 @@ export default function Page() {
           <p className="kicker">Start small. Scale big.</p>
           <h2>Pick where you want to be.</h2>
           <FleetGrid />
-          <p className="fleet-earn">Grow your fleet and get the chance to <b>earn up to ≈₹3 lakh a month</b></p>
+          <p className="fleet-earn">Grow your network and get the chance to <b>earn up to ≈₹3 lakh a month</b></p>
         </section>
 
         {/* WHO */}
@@ -150,7 +152,7 @@ export default function Page() {
         <div className="foot-row">
           <span className="brand"><span className="logo">ZEP<span>.</span></span><span className="logo-sub">Zypp<br />Entrepreneur<br />Program</span></span>
           <span>KaashSeAkash × Zypp Electric</span>
-          <span>#ZEP #Fleetpreneur #KaashSeAkash · <a href="terms/">Terms &amp; Conditions</a></span>
+          <span>#ZEP #Fleetpreneur #KaashSeAkash · <Link href="/terms/">Terms &amp; Conditions</Link> · <Link href="/privacy/">Privacy Policy</Link></span>
         </div>
       </footer>
     </>

@@ -4,7 +4,7 @@ const SHEET_ID = "PASTE_SPREADSHEET_ID"; // from the Sheet URL: /spreadsheets/d/
 const FIELDS = ["name", "phone", "email", "city", "age", "riders", "network", "experience", "investment", "video", "consent", "source", "id"];
 const RULES = {
   name: /\S/, phone: /^[6-9]\d{9}$/, email: /^\S+@\S+$/, city: /\S/, age: /^(1[89]|[2-6]\d|70)$/, riders: /\S/,
-  network: /\S/, experience: /\S/, investment: /\S/, video: /^https:\/\/\S+$/, consent: /^on$/,
+  network: /\S/, experience: /\S/, investment: /\S/, consent: /^on$/,
 };
 
 const reply = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);

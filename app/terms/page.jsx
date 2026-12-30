@@ -1,32 +1,151 @@
-import Nav from "../../components/Nav";
+import Legal from "../../components/Legal";
 
-export const metadata = { title: "Terms & Conditions — ZEP" };
+export const metadata = { title: "Terms & Conditions — ZEP", description: "Terms for applying to and joining the Zypp Entrepreneur Programme (ZEP)." };
 
-const TERMS = [
-  ["About the program", "ZEP (Zypp Entrepreneur Program) is run by Zypp Electric. Season 01, Fleetpreneur, invites individuals to apply to run and grow a fleet of Zypp electric vehicles in their city."],
-  ["Eligibility", "You must be at least 18 years old, an Indian resident, and able to provide valid identity and address documents if shortlisted."],
-  ["Applying", "Submitting an application does not guarantee selection. Zypp may shortlist, reject or put any application on hold at its sole discretion, and is not required to give reasons."],
-  ["Investment", "Selected applicants may be asked to invest up to ₹10,000. The exact amount, what it covers and any refund terms will be set out in a separate written agreement. No payment is collected through this website."],
-  ["Earnings", "Any earnings shown on this website, including the calculator, are approximate illustrations only. Actual earnings depend on fleet size, rider utilisation, city, operating costs and performance, and are not guaranteed. The binding terms are those in your signed agreement."],
-  ["Your information", "We use the details and video you submit only to assess your application and contact you about ZEP. We do not sell your data. You can ask us to delete your application at any time."],
-  ["Changes", "Zypp may change, pause or end the program, or these terms, at any time. The latest version will always be on this page."],
-  ["Governing law", "These terms are governed by the laws of India. Courts in Gurugram, Haryana have exclusive jurisdiction."],
+const INTRO = [
+  "To participate in the Zypp Entrepreneur Programme (\"ZEP\"), you must be 18 years or above and complete KYC.",
+  "NO CASH PAYMENT shall be made to, or collected from, any person (including any referral or ZEP Partner) at any point in relation to ZEP. Applying on this website is free, and no payment is collected here.",
+  "These terms are between you (\"User\", \"you\", \"your\") and Bycyshare Technologies Private Limited (\"Zypp Electric\", \"we\", \"our\", \"us\"). Please read them carefully. They affect your legal rights and limit or eliminate your ability to bring future legal actions. If you disagree with any of them, please do not apply or use the Services.",
+  "Part A applies when you use this website or submit an application. Part B and the Annexure set out the terms on which ZEP operates. They apply to you if you are selected and join ZEP through the Zypp Fleet App (the \"App\"), where you will be asked to accept the terms shown there.",
 ];
 
+const WEBSITE = ["Part A: This website and your application", [
+  ["A1. Applying",
+    "You may apply if you are an Indian resident aged 18 years or above. You must give true, accurate and complete information, and apply only for yourself.",
+    "Submitting an application does not create an account, make you a ZEP Partner, or guarantee selection. Zypp Electric may accept or refuse any application in its discretion."],
+  ["A2. After you apply",
+    "We take you to the App's page on Google Play or the App Store. Installing the App does not mean that you have been selected or have joined ZEP."],
+  ["A3. Earnings shown on this website",
+    "Earnings figures on this website, including the calculator, are approximate illustrations before taxes. They assume that every Rider shown is an Active Rider on every day of a 30-day month. They are not guaranteed income. Actual earnings depend on the rules in the Annexure."],
+  ["A4. Using this website",
+    "You shall not submit false or duplicate applications, use bots, or copy, scrape, hack or disrupt this website. The website is provided \"as is\" and \"as available\"."],
+  ["A5. Your information",
+    "We handle the information in your application as described in our Privacy Policy, linked at the end of this page."],
+]];
+
+const PROGRAMME = ["Part B: ZEP programme terms", [
+  ["Definitions",
+    "\"Rider\" means an individual aged 18 years or above who takes or applies to take a Vehicle on rent from Zypp Electric, including a person referred by a ZEP Partner. \"Vehicle\" means an electric vehicle, with its battery and accessories, rented by Zypp Electric to a Rider. \"Rent\" means the rent payable by a Rider for a Vehicle. \"Wallet\" means the ledger on the App recording a ZEP Partner's earnings, deductions and withdrawals.",
+    "These terms, together with the Annexure, all updates, additional terms, and all of our rules and policies, are the \"Agreement\" between you and us.",
+    "We may amend this Agreement at any time by 7 days' notice on the App, and will post the revised version on this website or the App. Your continued use of the Services after a revised version is posted constitutes your agreement to it. If you do not agree, you must stop using our Services."],
+  ["1. Services generally",
+    "The \"Services\" provided by Zypp Electric under ZEP include (1) a unique referral ID and link, (2) training and onboarding support, (3) a dashboard showing your referred Riders, their status and your performance, (4) a Wallet and withdrawal facility, and (5) other related services and information made available by Zypp Electric. The Services are provided only within the cities where ZEP operates.",
+    "Ownership and title of the Vehicles, the App and all data remain with Zypp Electric at all times. You only have the right to use the App subject to these terms, and you are solely responsible for complying with them. Your account shall be used by you only. The App shall be used only by individuals at least 18 years of age and subject to the laws of India. If you falsify or misrepresent your age, you and your legal guardian shall bear full responsibility for all Claims (as defined below) related to such misrepresentation. The Services are subject to availability and fulfilment of the terms of this Agreement.",
+    "ZEP is not an investment, deposit or vehicle-ownership scheme."],
+  ["2. Fees",
+    "You shall pay the one-time programme joining fee stated in the Annexure (\"Programme Fee\") plus applicable taxes as set forth on the App. We may modify the fee from time to time at our sole discretion, without refund or adjustment for existing ZEP Partners. The Programme Fee is payable through the App only."],
+  ["3. Your representations and warranties",
+    "You represent that you are an Indian resident aged at least 18 years, are competent to contract, hold a valid PAN and a bank account in your own name, have not been blacklisted by Zypp Electric, and are not an employee, Team Leader or contracted staff of Zypp Electric."],
+  ["4. Enrolment in ZEP",
+    "Zypp Electric may accept or refuse any application in its discretion. Your participation begins on the date of activation after the steps in Clause 14.2 and continues until it ends under Clause 11. You can hold only one account, which cannot be sold, shared or transferred."],
+  ["5. Referral of Riders",
+    "A lead inactive for 14 days will expire. Riders are customers of Zypp Electric, and mapping gives you no right over any Rider, Vehicle or data. KYC approval, Vehicle allotment, Rent and removal of a Rider shall be decided solely by Zypp Electric."],
+  ["6. KYC and account",
+    "When you join ZEP, you shall provide us with your PAN Card and an accepted identity and address proof for KYC and record-keeping. You shall also provide your name, address, phone number, email and payment information, and other information as may be required. This is done on the App, not on this website.",
+    "You shall make sure that all information provided is accurate and promptly updated if it changes. You confirm that it is true and correct to the best of your knowledge and belief and that nothing has been concealed. You are responsible for all activity on your account, shall keep your OTP confidential, and shall immediately report any misuse."],
+  ["7. Right to refuse, verify and blacklist",
+    "Zypp Electric has the right to blacklist a User and refuse the Services based on KYC records or previous behavioural records, bad conduct towards Riders, Vehicles and/or Zypp Electric, a negative balance in the Wallet, the User's criminal records and other KYC reasons.",
+    "Use of our Services based on false or fraudulent information provided by you shall be considered fraud. Zypp Electric may review your referrals, contact your Riders and call for information, which you shall provide within 3 working days."],
+  ["8. Prohibited uses",
+    "You shall not do any of the following:",
+    [
+      "Use the App if you are younger than 18 years of age, or refer any such person.",
+      "Violate any applicable central, state, or local law or regulation.",
+      "Remove, dismantle, write on, deface, misuse, or modify any accessories, parts, or components of any Vehicle.",
+      "Use the App or ZEP for any illegal activity.",
+      "Transfer your account or referral ID to any person.",
+      "Manipulate KYC, rides, Rent payments or App data, or use forged documents, bots or a spoofed location.",
+      "Induce an existing Rider to exit and re-register.",
+      "Promise employment, fixed income or any offer not approved by Zypp Electric.",
+      "Send unsolicited or bulk messages, or advertise using Zypp Electric's name, without written approval.",
+      "Harass, threaten or discriminate against any Rider, Zypp Electric personnel or other person.",
+      "Copy, scrape, hack, reverse-engineer or disrupt the App.",
+    ]],
+  ["9. Releases; disclaimers; limitation of liability; assumption of risk; indemnification",
+    "The App is provided \"as is\" and all Services are provided \"as available\" without any warranty, express or implied, including warranties of merchantability or fitness for any particular purpose.",
+    "We do not guarantee that the Services will be available at all times, as repairs, force majeure events, or other circumstances might prevent us from providing them. We do not guarantee, represent, or warrant the availability of the Services or any income, Rider demand or Vehicle availability. We may suspend all or part of the Services, and otherwise operate the Services at our sole discretion.",
+    "You hereby acknowledge and assume all risks of using the Services. You understand that you will be using the Services at your own risk, that you are responsible for the risks of using the Services, and that your use of the Services is fully voluntary.",
+    "To the fullest extent permitted by applicable law, you waive, release, and forever discharge and indemnify, defend and hold harmless Zypp Electric, Zypp Electric's sponsors, organizers, promoters, staff, advertisers, volunteers, property owners, administrators, contractors, any and all other vendors and all other individuals or entities involved with providing the Services, and all state, city, town, county, and other governmental bodies or municipal agencies whose property or personnel are used or in any way assist in locations in which the Services are provided, and each of their respective parent, subsidiary and affiliated companies, officers, directors, partners, board members, shareholders, attorneys, insurers, agents, employees, volunteers, and other participants and representatives (individually and collectively, the \"Released Parties\") from any and all claims, liabilities of every kind, demands, damages (including without limitation, direct, indirect, incidental, consequential and punitive), losses and causes of action (whether known, unknown, asserted, unasserted, fixed, conditional, or contingent), of any kind or nature (including without limitation, those based in contract, tort, statutory, or other grounds), which you have or may have in the future, including court costs, attorneys' fees and litigation expenses (individually and collectively, the \"Claims\") that may arise out of, or result from, your use of the Services, including death, personal injury, temporary or permanent disability, property damage and damages of any kind, property theft, and Claims relating to the provision of first aid, medical care, medical treatment, or medical decisions and any claims for medical or hospital expenses and from any misrepresentation, breach of any representation or warranty or non-fulfilment of any of the covenants, undertaking or obligation on the part of Zypp Electric in connection with this Agreement, even if such Claims are caused by the negligent acts, omissions, or the carelessness of the Released Parties and even if the Released Parties have been advised of the possibility of such Claims. Any such release is intended to be a complete and general release of all Claims. The Released Parties may plead such releases as a complete and sufficient defense to any Claim, as direct or intended third party beneficiaries of such releases.",
+    "You further covenant and agree not to sue any of the Released Parties for any of the Claims that you have waived, released, or discharged herein.",
+    "You agree to indemnify, defend, and hold harmless the Released Parties from any and all expenses incurred, Claims made by you or third parties, for liabilities assessed against the Released Parties, including, but not limited to, court costs, attorneys' fees, and litigation expenses, arising out of or resulting from, directly or indirectly, in whole or in part, your fraud, unauthorised collection, misuse of personal data or tax default, your breach or failure to abide by any part of this waiver, by your breach or failure to abide by the rules set forth in this Agreement or provided to you at the time you use the Services or your actions or inactions which cause injury or damage to any other person.",
+    "You understand that Zypp Electric does not provide insurance coverage for damage or injuries incurred during use of the Services. You agree to be responsible and assume liability for any and all costs incurred as a result of using the Services, including, without limitation, ambulance transport services, hospital stays, and medical treatment. You agree to indemnify and hold harmless the Released Parties from all liability for such costs.",
+    "You understand that we reserve the right, at our sole and complete discretion, to deny your use of the Services.",
+    "For the avoidance of doubt and to the fullest extent permitted by applicable law, you do hereby acknowledge and agree that we and all other Released Parties are not responsible or liable for any Claim that arises out of or relates to (i) any risk, danger, or hazard described in this Agreement, (ii) your use of, or inability to use, any Service, or related information, (iii) your breach of this Agreement or your violation of any law, (iv) any misconduct, or other action or inaction by you, or (v) any act or omission of a Rider or third party. You do hereby waive all Claims with respect to any of the foregoing, including those based in contract, tort, statutory, or other grounds, even if we have been advised of the possibility of such Claims.",
+    "Further, to the fullest extent permitted by applicable law, in no event shall we or any Released Party be liable for any indirect, punitive, incidental, special, consequential, or exemplary damages, including, without limitation, damages for loss of profits, goodwill, use, data, or other intangible losses, that result from the use of, or inability to use, the Services. Moreover, if we, or any Released Party, are found to be liable for any Claims on any basis, such liability shall be limited to the earnings paid to you in the 3 months before the Claim arose. This does not limit our obligation to pay undisputed earnings."],
+  ["10. Additional terms of use",
+    "The words \"Partner\", \"Entrepreneur\" and \"Fleetpreneur\" are programme titles only. You decide whether, when, where and how to refer Riders, and KPIs and tasks shown on the App are optional benchmarks. You shall not employ, supervise or control any Rider, or register or use any name, domain or social media handle similar to that of Zypp Electric. You may refuse or withdraw camera, location or notification permission in your device settings, but the related feature may not work."],
+  ["11. Termination",
+    "Zypp Electric may, in our sole discretion and without any prior notice or cause, unilaterally terminate your right to use the Services. You may terminate your use of the Services at any time; provided, that (i) Zypp Electric will not be obligated to provide you any refund except where required by law; and (ii) you may still be charged any applicable additional fees arising under this Agreement.",
+    "Zypp Electric may immediately suspend your account for suspected fraud, breach, safety risk or violation of law. No earnings accrue during suspension, but they will be credited if the suspicion is found incorrect. Earnings linked to fraud or a breach of Clause 8 shall stand forfeited."],
+  ["12. Media release",
+    "We may photograph and record you using the Services only with your separate consent. Where you give that consent, you give us the right to use your image and likeness (including caricature), and any reproduction or simulation thereof, in any media now known or hereafter developed, both during and after the term of this Agreement, for the purposes stated in that consent, and you waive any right to royalties or other compensation arising from such use by us or our affiliates."],
+  ["13. Offers and promotional rewards",
+    "Zypp Electric may, at its sole discretion, offer promotional rewards to ZEP Partners on the App. These are subject to availability and not guaranteed to every ZEP Partner. Zypp Electric reserves the right to modify, suspend or discontinue them at any time without prior notice.",
+    "In case of any misuse, fraud, tampering, use of multiple accounts or any breach of this Agreement, Zypp Electric may cancel the reward, recover the value of any benefit already availed from the Wallet, and blacklist the User.",
+    "Any tax arising on a benefit received shall be borne by the User. The decision of Zypp Electric on the eligibility, validity and redemption of any reward shall be final and binding."],
+  ["14. ZEP programme",
+    "14.1 Programme. Zypp Electric offers ZEP through the App to individuals aged 18 years or above who register with their mobile number and OTP (\"Participants\"). A Participant registered under ZEP and activated by us is a \"ZEP Partner\". Every Participant is a User.",
+    "14.2 ZEP registration. A ZEP Partner must complete KYC, not be Zypp Electric staff, accept the ZEP Partner Agreement, pay the Programme Fee, and complete the training.",
+    "14.3 Commercial terms. The Programme Fee, referral earnings, eligibility rules, payouts and taxes are set out in the Annexure, which forms part of this Agreement.",
+    "14.4 Conduct. Participants act independently and are not employees, agents or partners of Zypp Electric. They shall not collect cash from Riders, misuse Vehicles, divert existing Riders, use unapproved creatives, make false promises or submit false, self-referred or duplicate leads. They shall obtain a Rider's consent and disclose their earning before sharing the Rider's details, use Rider data only for ZEP and on Zypp Electric's instructions, not copy or share it, keep it secure, report any data breach immediately, and in any case within 24 hours, and delete it on exit. Zypp Electric's dedicated programme resource may monitor performance and resolve issues. Zypp Electric may cancel earnings and suspend or remove a Participant for any breach. On exit, Riders may be re-mapped.",
+    "14.5 Changes. Zypp Electric may revise the Annexure, including the fee, rewards, slabs, eligibility and cities, or suspend or withdraw ZEP, by notice on the App (accrued earnings unaffected). The ZEP Partner Agreement prevails over this Clause and the Annexure in relation to ZEP."],
+  ["15. Miscellaneous",
+    "This Agreement contains the complete, final, and exclusive integrated agreement between the parties with respect to its subject matter, and supersedes all other prior agreements, except the ZEP Partner Agreement and Privacy Policy, written or oral, relating to such subject matter. The failure of Zypp Electric to exercise or enforce any right or provision of this Agreement will not operate as a waiver of such right or provision. If any provision or part of a provision of this Agreement is held unlawful, void or unenforceable, the remaining provisions shall remain in full force and effect.",
+    "This Agreement shall be governed by and construed and enforced in accordance with the laws of India. The courts of Delhi shall have exclusive jurisdiction over disputes arising out of this Agreement, including Part A. Termination of this Agreement or your right to use the Services will not relieve you of any payment obligations hereunder.",
+    "Zypp Electric and User agree that this Agreement has been entered on a principal-to-principal basis and no partnership, joint venture, or agency relationship exists between the User and Zypp Electric.",
+    "User shall not assign their obligations and responsibilities under this Agreement in whole or in part to any third party."],
+  ["16. Force majeure",
+    "Notwithstanding anything contained in this Agreement, Zypp Electric will not be liable for any failure to perform services, for any delay or failure to perform its obligations hereunder, if such delay or failure is due to causes beyond its control, including, without limitation, strikes, riots, wars, fires, epidemics, pandemic, lockdown, lack of human or material resources, quarantine restrictions, unusually severe weather, earthquakes, explosions, acts of god or state or any public enemy, or acts mandated by any applicable laws, regulation or order (whether valid or invalid) of any governmental authority."],
+  ["17. Data privacy and deletion",
+    "Website applications: to have your application deleted, write to help@zypp.app from the email address you applied with, or mention the mobile number you used.",
+    "App accounts: you can delete your account by tapping the \"Delete Account\" button in the App, or by submitting a request at https://zypp.app/delete-user. Deletion typically takes 24 to 48 hours. Once the account is deleted, ZEP participation ends and all associated user data collected from the App will be permanently removed from our systems, except data which we must retain by law, such as payout, tax and processing records. We do not retain or use deleted user data for any other purpose.",
+    "We process personal data under our Privacy Policy, the Information Technology Act, 2000 and, as and when in force, the Digital Personal Data Protection Act, 2023 and its Rules. You may access, correct or erase your data, withdraw consent, nominate a person or raise a grievance as stated in the Privacy Policy. If a Participant referred or sourced you, that Participant can see only your contact details, KYC status and ride status (and, for ZEP Partners, allotment, active days, and rent or negative wallet status). We will use a Participant's name or image for promotion only with separate consent.",
+    "For questions, write to tech@zypp.app or, for grievances, help@zypp.app (redressed within one month). Grievance Redressal Officer: Dilip Kumar. Nodal Officer: Nitisha Ratnam, nodal.officer@zypp.app."],
+  ["18. Acceptance",
+    "You affirm that (i) you are at least 18 years of age, (ii) you have the legal and mental capacity to enter into this Agreement, (iii) you have read and agreed to it, fully understand its content, and intentionally and voluntarily accept its terms, and (iv) you have accepted it without force, coercion or undue influence, of your own free will.",
+    "Ticking the box on the application form is your acceptance of Part A. Your digital acceptance of the Agreement, including the Annexure, on the App has the same effect as your signature."],
+]];
+
+const ANNEXURE = ["Annexure: Commercial terms", [
+  ["A. Programme Fee",
+    "This Annexure forms part of the Agreement and is to be read with Clauses 2 and 14.",
+    { head: ["Item", "Terms"], rows: [
+      ["Amount", "Rs. 1,000/- or the fee shown on the App at the time of joining, plus applicable taxes."],
+      ["Refund", "Non-refundable, except where required by law."],
+      ["Mode of payment", "Only through the App. No cash payment."],
+    ] }],
+  ["B. Referral earning",
+    { head: ["Active Riders on the day", "Earning per Active Rider per day", "Example"], rows: [
+      ["1 to 50", "Rs. 15/-", "50 Riders: 50 x Rs. 15/- = Rs. 750/-"],
+      ["51 to 100", "Rs. 20/-", "51 Riders: Rs. 750/- + (1 x Rs. 20/-) = Rs. 770/-"],
+      ["101 to 500", "Rs. 25/-", "101 Riders: Rs. 750/- + (50 x Rs. 20/-) + (1 x Rs. 25/-) = Rs. 1,775/-"],
+    ] },
+    { head: ["Item", "Terms"], rows: [
+      ["Active Rider", "A Rider mapped to you who meets the rules in Part C, and whose Rent for that day has been collected and not refunded."],
+      ["Slab-wise calculation", "Each rate applies only to the Active Riders falling within that slab. If you have more than 50 Active Riders on a day, the higher rate is payable only for the additional Riders above 50 (and, above 100, only for the additional Riders above 100), and not for all your Active Riders. The rate for Riders in the earlier slab does not change."],
+      ["Maximum", "500 Riders per ZEP Partner."],
+      ["No earning for enrolment", "No earning is payable for enrolling another ZEP Partner."],
+      ["No guarantee", "Examples and illustrations are not guaranteed income."],
+    ] }],
+  ["C. Eligibility rules",
+    { head: ["Item", "Terms"], rows: [
+      ["Mapping", "Riders sourced by a ZEP Partner are mapped only to that ZEP Partner and not to any Team Leader. The first valid referral prevails."],
+      ["New Rider", "Only non-blacklisted Riders with fresh KYC and a qualifying Vehicle exchange (after more than 14 days) count as new Riders."],
+      ["Minimum allotment", "A Rider must remain allotted for at least 14 continuous days. Replacements or exchanges within that period do not qualify."],
+      ["Negative balance", "No earning is payable for any period in which the Rider's own wallet balance is negative."],
+      ["Discount or waiver", "Any Rent discount or waiver reduces the earning in the same proportion. For example, a 50% waiver on the first day reduces that day's earning by 50%."],
+    ] }],
+  ["D. Payouts and taxes",
+    { head: ["Item", "Terms"], rows: [
+      ["Credit", "Approved earnings are credited to your Wallet, which is an accounting record and not a deposit or payment instrument."],
+      ["Withdrawal", "You may withdraw to your own bank account within 5 to 7 working days after reconciliation."],
+      ["Taxes", "TDS and other applicable taxes are deducted before payout. Earnings are inclusive of GST."],
+      ["Adjustment", "Zypp Electric may withhold, adjust or recover any amount that is disputed, wrongly paid or linked to misuse."],
+      ["Records", "Zypp Electric's records on Rider mapping, active days and earnings are final unless disputed within 30 days of the Wallet entry."],
+      ["Exit", "Valid earnings are settled within 45 days of exit."],
+    ] }],
+]];
+
 export default function Terms() {
-  return (
-    <>
-      <Nav />
-      <main className="legal">
-        <h1>Terms &amp; Conditions</h1>
-        <p className="draft">Draft. These terms are a placeholder pending review by Zypp Legal.</p>
-        <ol>
-          {TERMS.map(([h, p]) => (
-            <li key={h}><h2>{h}</h2><p>{p}</p></li>
-          ))}
-        </ol>
-        <p><a href="../" className="btn btn-ghost">← Back to ZEP</a></p>
-      </main>
-    </>
-  );
+  return <Legal title="Terms & Conditions" updated="30 December 2026" intro={INTRO} parts={[WEBSITE, PROGRAMME, ANNEXURE]} />;
 }

@@ -6,7 +6,7 @@ The landing page and application form for **ZEP Season 01 · Fleetpreneur**.
 
 ## What is this?
 
-ZEP is Zypp Electric's program for creating entrepreneurs. In Season 01, a **Fleetpreneur** runs a local fleet of 50 to 1,000 Zypp electric vehicles. Zypp brings the vehicles, technology and operational support. The Fleetpreneur brings the people and runs the business.
+ZEP is Zypp Electric's program for creating entrepreneurs. In Season 01, a **Fleetpreneur** builds a network of up to 500 riders on Zypp electric vehicles. Zypp brings the vehicles, technology and operational support. The Fleetpreneur brings the riders and earns for each active one.
 
 This website explains the program and collects applications. It is a static site: the build produces plain HTML, CSS and JavaScript that any web server can host.
 
@@ -14,17 +14,16 @@ This website explains the program and collects applications. It is a static site
 
 - **Hero and application form:** the offer, with the form beside it
 - **How it works:** what Zypp brings and what the applicant brings
-- **Fleet slider and earnings calculator:** drag from 50 to 500 EVs and see the fleet and the approximate daily and monthly earnings
-- **Terms & Conditions:** a separate page at `/terms/` (draft, pending Legal review)
+- **Fleet slider and earnings calculator:** drag from 50 to 500 riders and see the network and the approximate daily and monthly earnings
+- **Terms & Conditions** at `/terms/` and **Privacy Policy** at `/privacy/`
 - **Who we're looking for**, the **application journey** and **upcoming seasons**
 - **FAQ**
 
 ## How the application form works
 
-1. The applicant completes three short steps: **You**, **Your business** and **Your video**. Every field is required.
-2. The video is shared as a link (Google Drive, YouTube or Instagram), not uploaded.
-3. The browser sends the application to the form endpoint, which saves it for the ZEP team to review.
-4. "Application received" appears only after the endpoint confirms the save.
+1. The applicant completes two short steps: **You** and **Your business**. Every field is required, and applicants must be 18 to 70.
+2. The browser sends the application to the form endpoint, which saves it for the ZEP team to review.
+3. "Application received" appears only after the endpoint confirms the save. Phones then go to the Zypp Fleet app on Google Play or the App Store; computers see both links.
 
 If sending fails, the form tries three times, then keeps the answers on the applicant's device. It sends them when the connection returns or the page is opened again. Each application has its own ID, so a retry does not create a duplicate.
 
@@ -94,8 +93,10 @@ add_header Content-Security-Policy "frame-ancestors 'self'" always;
 | Page title and fonts | `app/layout.jsx` |
 | Form questions, or the season name on the form | `components/ApplyForm.jsx` |
 | Fleet slider levels | `components/FleetGrid.jsx` |
+| App store links | `STORES` in `components/ApplyForm.jsx` |
 | Earnings rates | `lib/earnings.js` |
-| Terms & Conditions | `app/terms/page.jsx` |
+| Terms & Conditions, Privacy Policy | `app/terms/page.jsx`, `app/privacy/page.jsx` |
+| Section-by-section scrolling | `components/SectionScroll.jsx` |
 | Header | `components/Nav.jsx` |
 
 Form questions are also checked by the endpoint, so update both together when adding, renaming or removing one.
