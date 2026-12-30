@@ -2,7 +2,6 @@ import Link from "next/link";
 import FleetGrid from "../components/FleetGrid";
 import ApplyForm from "../components/ApplyForm";
 import Nav from "../components/Nav";
-import SectionScroll from "../components/SectionScroll";
 
 const FAQ = [
   ["Do I need to buy the vehicles?", "No. Zypp brings the EVs, the tech, the ecosystem and operational support. You build the rider network that puts them on the road."],
@@ -24,7 +23,6 @@ export default function Page() {
   return (
     <>
       <Nav />
-      <SectionScroll />
 
       <main id="top">
         {/* HERO */}

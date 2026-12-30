@@ -406,16 +406,3 @@ body { background:
 .form-top .pulse { background: var(--green-dim); }
 .consent { margin-top: 14px; }
 .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
-
-/* Sections rise into place as they scroll in. Browsers without view() just show them. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .section, .closer { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-  }
-}
-@keyframes rise { from { opacity: 0; transform: translateY(90px) scale(.94); } }
-
-/* Full-height sections, for components/SectionScroll.jsx */
-@media (min-width: 1081px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  .section { min-height: calc(100svh - 96px); align-content: center; }
-}

@@ -1,0 +1,11 @@
+# Serves the built site in ./out. Start: docker compose up -d
+services:
+  zep:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    ports:
+      # Another port: ZEP_PORT=9000 docker compose up -d
+      - "${ZEP_PORT:-8080}:80"
+    volumes:
+      - ./out:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

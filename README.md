@@ -69,20 +69,27 @@ These values are built into the site, so rebuild after changing them.
 
 ## Putting it live
 
-1. Run `npm run build`.
-2. Upload **everything inside `out/`**, including the `_next` folder, to your web server.
-3. Use HTTPS, because the form collects personal details.
-4. Submit one test application on the live site and check that it arrives.
+### With Docker
 
-Upload the built files only. Never run `npm run dev` on a public server.
+You need Docker with the Compose plugin. Run `npm run build`, then copy `out/`, `docker-compose.yml` and `nginx.conf` to one folder on the server and run this there:
 
-On Nginx, these headers are recommended:
-
-```nginx
-add_header X-Content-Type-Options "nosniff" always;
-add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-add_header Content-Security-Policy "frame-ancestors 'self'" always;
+```bash
+docker compose up -d
 ```
+
+The site is then on port 8080. To use another port, run `ZEP_PORT=9000 docker compose up -d`.
+
+To update the site, replace `out/` and run `docker compose up -d --force-recreate`.
+
+### Without Docker
+
+Upload **everything inside `out/`**, including the `_next` folder, to your web server. On Nginx, start from the settings in `nginx.conf`.
+
+### Either way
+
+- Use HTTPS, because the form collects personal details. The container serves plain HTTP, so point your HTTPS proxy or load balancer at its port.
+- Submit one test application on the live site and check that it arrives.
+- Upload the built files only. Never run `npm run dev` on a public server.
 
 ## Where to change things
 
@@ -96,7 +103,6 @@ add_header Content-Security-Policy "frame-ancestors 'self'" always;
 | App store links | `STORES` in `components/ApplyForm.jsx` |
 | Earnings rates | `lib/earnings.js` |
 | Terms & Conditions, Privacy Policy | `app/terms/page.jsx`, `app/privacy/page.jsx` |
-| Section-by-section scrolling | `components/SectionScroll.jsx` |
 | Header | `components/Nav.jsx` |
 
 Form questions are also checked by the endpoint, so update both together when adding, renaming or removing one.
